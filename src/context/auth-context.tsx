@@ -1,5 +1,13 @@
 import { Session, User as SupabaseUser } from "@supabase/supabase-js"
-import { createContext, ReactNode, useContext, useEffect, useState } from "react"
+import {
+	createContext,
+	ReactNode,
+	useCallback,
+	useContext,
+	useEffect,
+	useMemo,
+	useState,
+} from "react"
 
 import { supabase } from "@/lib/supabase/client"
 
@@ -9,6 +17,7 @@ export type User = {
 	email: string
 	username?: string
 	profileImage?: string
+	dateOfBirth?: string
 	onboardingCompleted?: boolean
 }
 
@@ -23,6 +32,11 @@ export interface SignUpInput {
 	password: string
 }
 
+export interface UpdateProfileInput {
+	name?: string
+	dateOfBirth?: string
+}
+
 interface AuthContextType {
 	user: User | null
 	session: Session | null
@@ -30,6 +44,8 @@ interface AuthContextType {
 	signIn: (input: SignInInput) => Promise<void>
 	signUp: (input: SignUpInput) => Promise<{ needsEmailConfirmation: boolean }>
 	signOut: () => Promise<void>
+	refreshUser: () => Promise<void>
+	updateProfile: (input: UpdateProfileInput) => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
@@ -81,20 +97,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		if (error) throw error
 	}
 
-	return (
-		<AuthContext.Provider
-			value={{
-				user: session ? toUser(session.user) : null,
-				session,
-				isReady,
-				signUp,
-				signIn,
-				signOut,
-			}}
-		>
-			{children}
-		</AuthContext.Provider>
+	const refreshUser = useCallback(async () => {
+		const { error } = await supabase.auth.refreshSession()
+		if (error) throw error // the onAuthStateChange listener updates `session`
+	}, [])
+
+	const updateProfile = useCallback(async ({ name, dateOfBirth }: UpdateProfileInput) => {
+		const { error } = await supabase.auth.updateUser({
+			data: {
+				...(name !== undefined && { name: name.trim() }),
+				...(dateOfBirth !== undefined && { date_of_birth: dateOfBirth }),
+			},
+		})
+		if (error) throw error
+	}, [])
+
+	const value = useMemo<AuthContextType>(
+		() => ({
+			user: session ? toUser(session.user) : null,
+			session,
+			isReady,
+			signIn,
+			signUp,
+			signOut,
+			refreshUser,
+			updateProfile,
+		}),
+		[session, isReady, refreshUser, updateProfile], // wrap signIn/signUp/signOut in useCallback([]) too
 	)
+
+	return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
 export const useAuth = () => {

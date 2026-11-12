@@ -1,5 +1,6 @@
 import type { Menu } from "../types"
 import { MenuApi } from "./menu-api"
+import { filterMenu } from "./menu-filter"
 
 const MAIN_MENU: Menu[] = [
   { name: "Greek Salad", category: "Starters", price: "10.00", description: "The famous greek salad of crispy lettuce, peppers, olives and our Chicago...", isSpecial: false },
@@ -8,11 +9,7 @@ const MAIN_MENU: Menu[] = [
 ]
 
 export const mockMenuApi: MenuApi = {
-  async getMenus({query, category}) {
-    if (!query && !category) {
-      return MAIN_MENU
-    }
-
-    return MAIN_MENU.filter((menu) => menu.name.includes(query.trim()) || menu.category === category)
-  }
+  async getMenus(filters) {
+      return filterMenu(MAIN_MENU, filters)
+  },
 }

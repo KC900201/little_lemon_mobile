@@ -1,4 +1,5 @@
-import { Image, Text, View } from "react-native"
+import { Image } from "expo-image"
+import { Text, View } from "react-native"
 
 import { MENU_IMAGES } from "@/features/reservations/api/menu-images"
 import { BadgeCheck } from "@/shared/ui/badge-check"
@@ -15,8 +16,21 @@ export function MenuItemCard({ name, description, price, imageKey, isSpecial }: 
 	const image = MENU_IMAGES[imageKey]
 
 	return (
-		<View className="flex-row gap-3 border-b border-secondary-gray px-4 py-3">
-			{image ? <Image source={image} className="h-16 w-16 rounded-2xl" resizeMode="cover" /> : null}
+		<View
+			accessible
+			accessibilityLabel={`${name}, $${price}${isSpecial ? ", chef's special" : ""}. ${description ?? ""}`}
+			className="flex-row gap-3 border-b border-secondary-gray px-4 py-3"
+			testID={`menu-item-${name}`}
+		>
+			{image ? (
+				<Image
+					source={image}
+					style={{ width: 64, height: 64, borderRadius: 16 }}
+					contentFit="cover"
+					transition={200}
+					accessibilityElementsHidden
+				/>
+			) : null}
 			<View className="flex-1 gap-1">
 				<View className="flex-row items-center gap-2">
 					<Text className="font-body-bold text-secondary-dark">{name}</Text>

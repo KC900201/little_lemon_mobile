@@ -5,8 +5,8 @@ import { PillChip } from "@/shared/ui/pill-chip"
 
 interface CategoryFilterBarProps {
 	categories: CATEGORY[]
-	selected: string
-	onSelect: (category: CATEGORY) => void
+	selected: string | null
+	onSelect: (category: CATEGORY | null) => void
 }
 
 export function CategoryFilterBar({ categories, selected, onSelect }: CategoryFilterBarProps) {
@@ -14,15 +14,21 @@ export function CategoryFilterBar({ categories, selected, onSelect }: CategoryFi
 		<ScrollView
 			horizontal
 			showsHorizontalScrollIndicator={false}
-			contentContainerClassName="gap-4"
-			className="px-4"
+			contentContainerClassName="gap-3 px-4"
 		>
-			{categories.map((category) => (
+			<PillChip
+				label="All"
+				selected={selected === null}
+				onPress={() => onSelect(null)}
+				testID="category-all"
+			/>
+			{categories.map((c) => (
 				<PillChip
-					key={category}
-					label={category}
-					selected={category === selected}
-					onPress={() => onSelect(category)}
+					key={c}
+					label={c}
+					selected={c === selected}
+					testID={`category-${c}`}
+					onPress={() => onSelect(c === selected ? null : c)}
 				/>
 			))}
 		</ScrollView>

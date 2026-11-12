@@ -1,21 +1,27 @@
-import { Modal, Pressable, Text, View } from "react-native"
+import { Modal, Text, View } from "react-native"
+
+import { toLocalISODate } from "@/shared/lib/date"
 
 import { ReservationFormValues } from "../schema/reservation-schema"
+
+import { Button } from "@/shared/ui/button"
+import { FadeInView } from "@/shared/ui/motion"
 
 interface Props {
 	visible: boolean
 	values: ReservationFormValues | null
+	slotTime: string
 	onCancel: () => void
 	onConfirm: () => void
 }
 
-export function ConfirmationModal({ visible, values, onCancel, onConfirm }: Props) {
+export function ConfirmationModal({ visible, values, slotTime, onCancel, onConfirm }: Props) {
 	if (!values) return null
 
 	const rows: [string, string][] = [
-		["Transaction Date", new Date().toISOString().slice(0, 10)],
+		["Transaction Date", toLocalISODate(new Date())],
 		["Visitation Date", values.date],
-		["Visitation Time", values.time],
+		["Visitation Time", slotTime || "-"],
 		["Number of people", values.partySize],
 		["Name", values.name],
 		["Phone number", values.phone],
@@ -26,45 +32,40 @@ export function ConfirmationModal({ visible, values, onCancel, onConfirm }: Prop
 
 	return (
 		<Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-			<View className="flex-1 items-center justify-center bg-black/40 px-6">
+			<View
+				accessibilityViewIsModal
+				className="flex-1 items-center justify-center bg-black/40 px-6"
+			>
 				<View className="w-full rounded-lg bg-white p-4">
-					{/* Confirmation message */}
-					<View className="mb-3 rounded bg-secondary-dark p-3">
-						<Text className="font-body-bold text-white">Please confirm your reservation</Text>
-					</View>
+					<FadeInView>
+						{/* Confirmation message */}
+						<View accessibilityRole="header" className="mb-3 rounded bg-secondary-dark p-3">
+							<Text className="font-body-bold text-white">Please confirm your reservation</Text>
+						</View>
 
-					{/* Reservation information */}
-					<Text className="mb-2 font-body-bold text-secondary-dark">
-						Your reservation information:
-					</Text>
-					<View className="mb-4 rounded border border-secondary-dark/40 p-3">
-						{rows.map(([label, val]) => (
-							<View key={label} className="mb-1 flex-row justify-between">
-								<Text className="text-xs text-secondary-dark">{label}:</Text>
-								<Text className="font-body-bold text-xs text-secondary-dark">{val}</Text>
-							</View>
-						))}
-					</View>
+						{/* Reservation information */}
+						<Text className="mb-2 font-body-bold text-secondary-dark">
+							Your reservation information:
+						</Text>
+						<View className="mb-4 rounded border border-secondary-dark/40 p-3">
+							{rows.map(([label, val]) => (
+								<View key={label} className="mb-1 flex-row justify-between">
+									<Text className="text-xs text-secondary-dark">{label}:</Text>
+									<Text className="font-body-bold text-xs text-secondary-dark">{val}</Text>
+								</View>
+							))}
+						</View>
 
-					{/* Inquiry */}
-					<Text className="mb-3 text-center font-body-bold text-secondary-dark">
-						Are you sure you want to proceed?
-					</Text>
+						{/* Inquiry */}
+						<Text className="mb-3 text-center font-body-bold text-secondary-dark">
+							Are you sure you want to proceed?
+						</Text>
 
-					<View className="flex-row items-center justify-start gap-6">
-						<Pressable
-							onPress={onConfirm}
-							className="flex-1 rounded-full bg-primary-yellow px-4 py-3"
-						>
-							<Text className="text-center font-body-bold text-secondary-dark">Checkout</Text>
-						</Pressable>
-						<Pressable
-							onPress={onCancel}
-							className="flex-1 rounded-full bg-secondary-dark px-4 py-3"
-						>
-							<Text className="text-center font-body-bold text-white">Cancel</Text>
-						</Pressable>
-					</View>
+						<View className="flex-row items-center justify-start gap-6">
+							<Button onPress={onConfirm} label="Checkout" />
+							<Button variant="secondary" onPress={onCancel} label="Cancel" />
+						</View>
+					</FadeInView>
 				</View>
 			</View>
 		</Modal>

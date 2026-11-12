@@ -5,7 +5,8 @@ import {
 	useFonts,
 } from "@expo-google-fonts/markazi-text"
 import { QueryClientProvider } from "@tanstack/react-query"
-import { Stack } from "expo-router"
+import { SplashScreen, Stack } from "expo-router"
+import { useEffect } from "react"
 import { SafeAreaProvider } from "react-native-safe-area-context"
 
 import { queryClient } from "@/shared/lib/query-client"
@@ -13,6 +14,7 @@ import { queryClient } from "@/shared/lib/query-client"
 import { AuthProvider, useAuth } from "@/context/auth-context"
 
 import "@/global.css"
+import { GestureHandlerRootView } from "react-native-gesture-handler"
 
 // https://moti.fyi/installation, https://docs.expo.dev/develop/user-interface/animation/,
 // https://docs.expo.dev/versions/latest/sdk/reanimated/
@@ -20,23 +22,30 @@ import "@/global.css"
 /**
  * To-do:
  * [x] Create user profile tab / page feature
- * 	[ ] Update user profile feature (name, photo, dob)
- * [ ] Create new APIs
+ * 	[x] Update user profile feature (name, photo, dob)
+ * [ ] Create new APIs ***
  * 	[ ] menu options API
  *  [ ] reservation API
- * [ ] UI updates
- *  [ ] react-native-reanimated, react-native-worklets, moti
+ * [x] UI updates **
+ *  [x] react-native-reanimated, react-native-worklets, moti
+ *  [ ] TDD workflow (continue step 9)
  */
+
+SplashScreen.preventAutoHideAsync()
 
 function RootNavigator() {
 	const { session, isReady } = useAuth()
+
+	useEffect(() => {
+		if (isReady) SplashScreen.hideAsync()
+	}, [isReady])
 
 	if (!isReady) return null
 
 	const isSignedIn = !!session
 
 	return (
-		<Stack screenOptions={{ headerShown: false }}>
+		<Stack screenOptions={{ headerShown: false, animation: "fade" }}>
 			<Stack.Protected guard={!isSignedIn}>
 				<Stack.Screen name="(auth)" />
 			</Stack.Protected>
@@ -59,12 +68,14 @@ export default function RootLayout() {
 	if (!fontsLoaded) return null
 
 	return (
-		<SafeAreaProvider>
-			<QueryClientProvider client={queryClient}>
-				<AuthProvider>
-					<RootNavigator />
-				</AuthProvider>
-			</QueryClientProvider>
-		</SafeAreaProvider>
+		<GestureHandlerRootView style={{ flex: 1 }}>
+			<SafeAreaProvider>
+				<QueryClientProvider client={queryClient}>
+					<AuthProvider>
+						<RootNavigator />
+					</AuthProvider>
+				</QueryClientProvider>
+			</SafeAreaProvider>
+		</GestureHandlerRootView>
 	)
 }

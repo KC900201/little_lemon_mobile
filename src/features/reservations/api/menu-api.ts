@@ -1,10 +1,6 @@
-import { CATEGORY, Menu } from "../types"
-
-interface getMenuRequest {
-  query: string
-  category: CATEGORY
-}
+import type { Menu } from "../types"
+import type { MenuFilters } from "./menu-filter"
 
 export interface MenuApi {
-  getMenus({ query, category}: getMenuRequest): Promise<Menu[]>
+    getMenus(filters: MenuFilters): Promise<Menu[]>
 }

@@ -17,7 +17,8 @@ export function TimeSlotPicker({ slots, selectedId, onSelect }: TimeSlotPickerPr
 					key={slot.id}
 					label={slot.time}
 					selected={slot.id === selectedId}
-					onPress={slot.available ? () => onSelect(slot.id) : undefined}
+					disabled={!slot.available}
+					onPress={() => onSelect(slot.id)}
 				/>
 			))}
 		</View>

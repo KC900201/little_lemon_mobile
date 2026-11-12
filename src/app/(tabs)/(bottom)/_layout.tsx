@@ -12,7 +12,8 @@ export default function BottomTabsLayout() {
 				tabBarInactiveTintColor: colors.secondaryDark,
 				tabBarActiveBackgroundColor: colors.secondaryPeach,
 				tabBarStyle: { backgroundColor: colors.secondaryGray },
-				tabBarLabelStyle: { fontFamily: "Karla-Medium" },
+				tabBarLabelStyle: { fontFamily: "Karla-Medium", fontSize: 12 },
+				animation: "shift",
 			}}
 		>
 			<Tabs.Screen
@@ -20,12 +21,16 @@ export default function BottomTabsLayout() {
 				options={{
 					title: "Home",
 					tabBarIcon: ({ color, size }) => <House color={color} size={size} />,
+					tabBarButtonTestID: "tab-home",
+					tabBarAccessibilityLabel: "Home",
 				}}
 			/>
 			<Tabs.Screen
 				name="reservations"
 				options={{
 					title: "Reservations",
+					tabBarButtonTestID: "tab-reservations",
+					tabBarAccessibilityLabel: "Reservations",
 					tabBarIcon: ({ color, size }) => <UtensilsCrossed color={color} size={size} />,
 				}}
 			/>
@@ -34,6 +39,8 @@ export default function BottomTabsLayout() {
 				name="profile"
 				options={{
 					title: "Profile",
+					tabBarButtonTestID: "tab-profile",
+					tabBarAccessibilityLabel: "Profile",
 					tabBarIcon: ({ color, size }) => <UserRound color={color} size={size} />,
 				}}
 			/>
