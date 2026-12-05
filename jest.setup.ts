@@ -1,5 +1,8 @@
 
-jest.mock("react-native-animated", () => require("react-native-reanimated/mock"))
+jest.mock("react-native-reanimated", () => ({
+	__esModule: true,
+	useReducedMotion: () => false,
+}))
 
 // Moti is animation-only; render plain views so tests are deterministic
 jest.mock("moti", () => {

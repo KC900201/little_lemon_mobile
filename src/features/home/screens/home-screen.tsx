@@ -8,8 +8,10 @@ import { useDebouncedValue } from "@/shared/hooks/use-debounced-value"
 import { usePullToRefresh } from "@/shared/hooks/use-pull-to-refresh"
 import { FadeInView } from "@/shared/ui/motion"
 import { BrandRefreshControl } from "@/shared/ui/refreshable"
+import { EmptyState, ErrorState, LoadingState } from "@/shared/ui/state-views"
 import { CategoryFilterBar } from "../components/category-filter-bar"
 import { HeroIntro } from "../components/hero-intro"
+import { HeroSearch } from "../components/hero-search"
 import { MenuItemCard } from "../components/menu-item-card"
 
 const CATEGORIES: CATEGORY[] = ["Starters", "Mains", "Desserts", "Drinks"]
@@ -35,11 +37,24 @@ export function HomeScreen() {
 				ListHeaderComponent={
 					<View className="gap-3 pb-2">
 						<HeroIntro />
-						<Text className="px-4 pt-4 font-body-bold text-lg text-secondary-dark">
+						<HeroSearch query={query} onChangeQuery={setQuery} />
+						<Text
+							accessibilityRole="header"
+							className="px-4 pt-2 font-body-bold text-lg text-secondary-dark"
+						>
 							ORDER FOR DELIVERY!
 						</Text>
 						<CategoryFilterBar categories={CATEGORIES} selected={category} onSelect={setCategory} />
 					</View>
+				}
+				ListEmptyComponent={
+					isPending ? (
+						<LoadingState label="Loading menu" />
+					) : isError ? (
+						<ErrorState message="Couldn't load the menu." onRetry={() => refetch()} />
+					) : (
+						<EmptyState title="No dishes found" hint="Try a different search or category." />
+					)
 				}
 				renderItem={({ item, index }) => (
 					<FadeInView delay={Math.min(index, 8) * 40}>

@@ -1,4 +1,4 @@
-import { act, screen, userEvent } from "@testing-library/react-native"
+import { act, screen, userEvent, waitFor } from "@testing-library/react-native"
 
 import { mockMenuApi } from "@/features/reservations/api/mock-menu"
 import { renderWithProviders } from "@/test/render"
@@ -13,7 +13,7 @@ describe("HomeScreen", () => {
 		expect(await screen.findByText("Greek Salad")).toBeOnTheScreen()
 		await userEvent.setup().type(screen.getByTestId("menu-search"), "penne")
 		expect(await screen.findByText("Penne Pasta")).toBeOnTheScreen()
-		expect(screen.queryByText("Greek Salad")).not.toBeOnTheScreen()
+		await waitFor(() => expect(screen.queryByText("Greek Salad")).not.toBeOnTheScreen())
 	})
 
 	it("refetches on pull-to-refresh", async () => {
