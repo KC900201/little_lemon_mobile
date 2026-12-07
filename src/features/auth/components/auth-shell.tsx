@@ -1,8 +1,9 @@
+import { Image } from "expo-image"
 import { ReactNode } from "react"
-import { Image, KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native"
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 
-import HeroImage from "@/assets/images/restaurantfood.jpg"
+import HeroImage from "@/assets/images/compressed/restaurantfood.jpg"
 
 interface AuthShellProps {
 	title: string
@@ -25,7 +26,7 @@ export function AuthShell({ title, subtitle, children }: AuthShellProps) {
 					<SafeAreaView edges={["top"]} className="items-center justify-center px-6 pb-8 pt-4">
 						<Image
 							source={HeroImage}
-							resizeMode="cover"
+							contentFit="cover"
 							className="mb-2 h-32 w-32 rounded-full border-2 border-primary-yellow"
 						/>
 						<Text className="text-center font-display text-5xl text-primary-yellow">

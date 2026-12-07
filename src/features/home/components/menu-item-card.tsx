@@ -27,7 +27,8 @@ export function MenuItemCard({ name, description, price, imageKey, isSpecial }: 
 					source={image}
 					style={{ width: 64, height: 64, borderRadius: 16 }}
 					contentFit="cover"
-					transition={200}
+					cachePolicy="memory-disk"
+					recyclingKey={imageKey}
 					accessibilityElementsHidden
 				/>
 			) : null}

@@ -1,8 +1,9 @@
+import { Image } from "expo-image"
 import { useRouter } from "expo-router"
-import { Image, Text, View } from "react-native"
+import { Text, View } from "react-native"
 
 // Assets
-import HeroImage from "@/assets/images/restaurantfood.jpg"
+import HeroImage from "@/assets/images/compressed/restaurantfood.jpg"
 
 import { Button } from "@/shared/ui/button"
 
@@ -25,7 +26,12 @@ export function HeroIntro() {
 					</Text>
 				</View>
 
-				<Image source={HeroImage} className="h-32 w-28 rounded-lg" resizeMode="cover" />
+				<Image
+					source={HeroImage}
+					contentFit="cover"
+					transition={200}
+					style={{ width: 112, height: 128, borderRadius: 8 }}
+				/>
 			</View>
 
 			<Button label="Reserve a table" onPress={onHandleRoute} />
