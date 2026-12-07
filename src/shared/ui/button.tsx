@@ -1,6 +1,6 @@
 import { ActivityIndicator, Pressable, Text } from "react-native"
 
-import { MotionView, timing } from "./motion"
+import { AnimatedView } from "./motion"
 
 type ButtonVariant = "primary" | "secondary" | "tertiary" | "destructive"
 
@@ -52,14 +52,18 @@ export function Button({
 			disabled={inactive}
 		>
 			{({ pressed }) => (
-				<MotionView
-					animate={{ scale: pressed ? 0.97 : 1, opacity: inactive ? 0.5 : 1 }}
-					transition={timing(90)}
+				<AnimatedView
 					className={`${VARIANT_CLASS[variant]} min-h-[48px] flex-row gap-2`}
+					style={{
+						opacity: inactive ? 0.5 : 1,
+						transform: [{ scale: pressed ? 0.97 : 1 }],
+						transitionProperty: ["opacity", "transform"],
+						transitionDuration: 90,
+					}}
 				>
 					{loading ? <ActivityIndicator color={"#333"} /> : null}
 					<Text className={`font-body-bold ${VARIANT_TEXT_CLASS[variant]}`}>{label}</Text>
-				</MotionView>
+				</AnimatedView>
 			)}
 		</Pressable>
 	)

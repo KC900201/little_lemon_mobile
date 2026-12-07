@@ -1,5 +1,4 @@
 import { useRouter } from "expo-router"
-import { DrawerContentComponentProps } from "expo-router/drawer"
 import { Pressable, Text, View } from "react-native"
 
 import { useAuth } from "@/context/auth-context"
@@ -14,13 +13,17 @@ const MENU_ITEMS = [
 	{ label: "Profile", href: "/profile" },
 ] as const
 
-export function SideMenuContent({ navigation }: DrawerContentComponentProps) {
+interface SideMenuContentProps {
+	onClose: () => void
+}
+
+export function SideMenuContent({ onClose }: SideMenuContentProps) {
 	const router = useRouter()
 	const { user } = useAuth()
 	const confirmSignOut = useSignOut()
 
 	const go = (href: (typeof MENU_ITEMS)[number]["href"]) => {
-		navigation.closeDrawer()
+		onClose()
 		router.navigate(href)
 	}
 
@@ -52,7 +55,7 @@ export function SideMenuContent({ navigation }: DrawerContentComponentProps) {
 					variant="destructive"
 					label="Sign out"
 					onPress={() => {
-						navigation.closeDrawer()
+						onClose()
 						confirmSignOut()
 					}}
 				/>

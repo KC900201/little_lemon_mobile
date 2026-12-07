@@ -1,28 +1,42 @@
-import { usePathname } from "expo-router"
-import Drawer from "expo-router/drawer"
-import { Alert } from "react-native"
+import { Slot, usePathname } from "expo-router"
+import { useState } from "react"
+import { Alert, Modal, Pressable, View } from "react-native"
 
 import { Header } from "@/shared/ui/header"
 import { SideMenuContent } from "@/shared/ui/side-menu-content"
 
-function AppHeader() {
+export default function TabsLayout() {
 	const pathname = usePathname()
+	const [menuOpen, setMenuOpen] = useState(false)
 
 	return (
-		<Header
-			showBack={pathname === "/reservations/success"}
-			onBasketPress={() => Alert.alert("You clicked the basket")}
-		/>
-	)
-}
+		<View style={{ flex: 1 }}>
+			<Header
+				showBack={pathname === "/reservations/success"}
+				onMenuPress={() => setMenuOpen(true)}
+				onBasketPress={() => Alert.alert("You clicked the basket")}
+			/>
+			<Slot />
 
-export default function TabsDrawerLayout() {
-	return (
-		<Drawer
-			drawerContent={(props) => <SideMenuContent {...props} />}
-			screenOptions={{ header: () => <AppHeader />, drawerType: "front" }}
-		>
-			<Drawer.Screen name="(bottom)" options={{ title: "Little Lemon" }} />
-		</Drawer>
+			<Modal
+				visible={menuOpen}
+				animationType="fade"
+				transparent
+				statusBarTranslucent
+				onRequestClose={() => setMenuOpen(false)}
+			>
+				<View style={{ flex: 1, flexDirection: "row" }}>
+					<View style={{ width: "75%", backgroundColor: "#fff" }}>
+						<SideMenuContent onClose={() => setMenuOpen(false)} />
+					</View>
+					<Pressable
+						accessibilityRole="button"
+						accessibilityLabel="Close menu"
+						style={{ flex: 1, backgroundColor: "#0006" }}
+						onPress={() => setMenuOpen(false)}
+					/>
+				</View>
+			</Modal>
+		</View>
 	)
 }

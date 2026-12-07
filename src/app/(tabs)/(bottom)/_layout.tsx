@@ -13,7 +13,6 @@ export default function BottomTabsLayout() {
 				tabBarActiveBackgroundColor: colors.secondaryPeach,
 				tabBarStyle: { backgroundColor: colors.secondaryGray },
 				tabBarLabelStyle: { fontFamily: "Karla-Medium", fontSize: 12 },
-				animation: "shift",
 			}}
 		>
 			<Tabs.Screen

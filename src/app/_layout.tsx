@@ -7,6 +7,7 @@ import {
 import { QueryClientProvider } from "@tanstack/react-query"
 import { SplashScreen, Stack } from "expo-router"
 import { useEffect } from "react"
+import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { SafeAreaProvider } from "react-native-safe-area-context"
 
 import { queryClient } from "@/shared/lib/query-client"
@@ -14,7 +15,6 @@ import { queryClient } from "@/shared/lib/query-client"
 import { AuthProvider, useAuth } from "@/context/auth-context"
 
 import "@/global.css"
-import { GestureHandlerRootView } from "react-native-gesture-handler"
 
 // https://moti.fyi/installation, https://docs.expo.dev/develop/user-interface/animation/,
 // https://docs.expo.dev/versions/latest/sdk/reanimated/
@@ -27,7 +27,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler"
  * 	[ ] menu options API
  *  [ ] reservation API
  * [x] UI updates **
- *  [x] react-native-reanimated, react-native-worklets, moti
+ *  [x] react-native-reanimated, react-native-worklets
  *  [ ] TDD workflow (continue step 9)
  */
 

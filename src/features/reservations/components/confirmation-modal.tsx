@@ -61,9 +61,9 @@ export function ConfirmationModal({ visible, values, slotTime, onCancel, onConfi
 							Are you sure you want to proceed?
 						</Text>
 
-						<View className="flex-row items-center justify-start gap-6">
-							<Button onPress={onConfirm} label="Checkout" />
+						<View className="flex-row items-center justify-center gap-10">
 							<Button variant="secondary" onPress={onCancel} label="Cancel" />
+							<Button onPress={onConfirm} label="Checkout" />
 						</View>
 					</FadeInView>
 				</View>

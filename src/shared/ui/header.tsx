@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 import Basket from "@/assets/icons/basket.svg"
 import HamburgerMenu from "@/assets/icons/hamburger-menu.svg"
 import Logo from "@/assets/icons/Logo.svg"
+
 import { colors } from "../theme/colors"
 
 interface HeaderProps {
@@ -30,7 +31,7 @@ export function Header({ showBack, onMenuPress, onBasketPress }: HeaderProps) {
 			<Pressable
 				accessibilityRole="button"
 				accessibilityLabel={showBack ? "Go back" : "Open menu"}
-				onPress={showBack ? () => router.back() : (onMenuPress ?? openMenu)}
+				onPress={showBack ? () => router.back() : onMenuPress}
 			>
 				{showBack ? (
 					<CircleChevronLeft size={24} color={colors.primaryGreen} />

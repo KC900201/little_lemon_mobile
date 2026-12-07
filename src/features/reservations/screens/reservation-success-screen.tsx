@@ -2,9 +2,10 @@ import { useLocalSearchParams, useRouter } from "expo-router"
 import { Check } from "lucide-react-native"
 import { useEffect } from "react"
 import { AccessibilityInfo, Pressable, Text, View } from "react-native"
+import Animated, { ZoomIn } from "react-native-reanimated"
 
 import { Button } from "@/shared/ui/button"
-import { FadeInView, MotionView, spring } from "@/shared/ui/motion"
+import { FadeInView } from "@/shared/ui/motion"
 
 export function ReservationSuccessScreen() {
 	const router = useRouter()
@@ -16,14 +17,12 @@ export function ReservationSuccessScreen() {
 
 	return (
 		<FadeInView className="flex-1 bg-white px-6 pt-6">
-			<MotionView
-				from={{ scale: 0 }}
-				animate={{ scale: 1 }}
-				transition={spring()}
+			<Animated.View
+				entering={ZoomIn.springify()}
 				className="mb-4 h-16 w-16 items-center justify-center self-center rounded-full bg-accent-green"
 			>
-				<Check size={32} color="#fff" accessibilityElementsHidden />
-			</MotionView>
+				<Check size={32} color="#fff" />
+			</Animated.View>
 
 			<View accessibilityRole="header" className="mb-4 rounded bg-secondary-dark p-3">
 				<Text className="font-heading text-lg text-primary-yellow">Reservation completed</Text>

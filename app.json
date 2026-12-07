@@ -40,7 +40,10 @@
         {
           "photoPermission": "Allow Little Lemon to access your photos to set a profile picture."
         }
-      ]
+      ],
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
